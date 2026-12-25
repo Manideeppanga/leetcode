@@ -1,33 +1,31 @@
 class Solution {
     public int largestRectangleArea(int[] heights) {
+        Stack<Integer> stk = new Stack<>();
         int n = heights.length;
-        Stack<Integer> s = new Stack<>();
-        int rse[] = new int[n];
+        int[] pse = new int[n];
+        int[] nse = new int[n];
         for(int i = n - 1;i >= 0;i--){
-            while(!s.isEmpty() && heights[i] <= heights[s.peek()]){
-                s.pop();
+            while(!stk.isEmpty() && heights[stk.peek()] >= heights[i]){
+                stk.pop();
             }
-            if(s.isEmpty()) rse[i] = n;
-            else rse[i] = s.peek();
-            s.push(i);
+            if(stk.isEmpty()) nse[i] = n;
+            else nse[i] = stk.peek();
+            stk.push(i);
         }
-        s = new Stack<>();
-        int lse[] = new int[n];
+        stk = new Stack<>();
         for(int i = 0;i < n;i++){
-            while(!s.isEmpty() && heights[i] <= heights[s.peek()]){
-                s.pop();
+            while(!stk.isEmpty() && heights[i] <= heights[stk.peek()]){
+                stk.pop();
             }
-            if(s.isEmpty()) lse[i] = -1;
-            else lse[i] = s.peek();
-            s.push(i);
+            if(stk.isEmpty()) pse[i] = -1;
+            else pse[i] = stk.peek();
+            stk.push(i);
         }
-        int maxArea = 0;
+        int max = 0;
         for(int i = 0;i < n;i++){
-            int height = heights[i];
-            int width = rse[i] - lse[i] - 1;
-            int area = height * width;
-            maxArea = Math.max(area,maxArea);
+            int area = heights[i] * (nse[i] - pse[i] - 1);
+            max = Math.max(max,area);
         }
-        return maxArea;
+        return max;
     }
 }
