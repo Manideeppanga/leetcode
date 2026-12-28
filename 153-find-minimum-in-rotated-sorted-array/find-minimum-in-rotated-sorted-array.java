@@ -1,17 +1,16 @@
 class Solution {
     public int findMin(int[] nums) {
-        int st = 0;
-        int ed = nums.length - 1;
-        int min =Integer.MAX_VALUE;
-        while(st <= ed){
-            int mid = (st + ed)/2;
-            if(nums[st] <= nums[mid]){
-                min = Math.min(min,nums[st]);
-                st = mid + 1;
+        int l = 0,h = nums.length - 1;
+        int min = Integer.MAX_VALUE;
+        while(l <= h){
+            int mid = (l + h) / 2;
+            if(nums[l] <= nums[mid]){
+                min = Math.min(min,nums[l]);
+                l = mid + 1;
             }
-            else{
-                min = Math.min(nums[mid],min);
-                ed = mid - 1;
+            else if(nums[mid] <= nums[h]){
+                min = Math.min(min,nums[mid]);
+                h = mid - 1;
             }
         }
         return min;
